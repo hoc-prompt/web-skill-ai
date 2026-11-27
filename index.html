@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Skill và prompt AI, có chú thích tiếng Việt</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#e9eef1;--surface:#f6f9fa;--ink:#12263a;--mute:#566877;--line:#c3d0d8;--accent:#0b6e69;--warn:#ffe6a0;--warn-ink:#5a4300;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1b26;--surface:#162636;--ink:#e6eef3;--mute:#9db0be;--line:#2b4256;--accent:#5fd0c8;--warn:#4a3a0c;--warn-ink:#ffe6a0;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f1b26;--surface:#162636;--ink:#e6eef3;--mute:#9db0be;--line:#2b4256;--accent:#5fd0c8;--warn:#4a3a0c;--warn-ink:#ffe6a0;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-padding-top:1rem}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1rem/1.6 "Be Vietnam Pro",system-ui,"Segoe UI",sans-serif}
+main{max-width:46rem;margin:0 auto;padding:1.5rem 1.25rem 4rem}
+.top{display:flex;justify-content:flex-end;align-items:center;gap:.5rem;margin-bottom:1rem;font-size:.9rem;color:var(--mute)}
+h1{font-size:clamp(1.8rem,5vw,2.6rem);line-height:1.15;margin:0 0 .75rem;font-weight:700;letter-spacing:-.01em}
+.lead{color:var(--mute);margin:0 0 1.5rem;max-width:36rem}
+.tabs{display:flex;gap:1.25rem;border-bottom:1px solid var(--line);margin-bottom:1rem;flex-wrap:wrap}
+.tab{font:inherit;color:var(--mute);background:none;border:0;border-bottom:3px solid transparent;padding:.5rem 0;cursor:pointer}
+.tab[aria-pressed="true"]{color:var(--ink);border-bottom-color:var(--accent);font-weight:700}
+.tools{display:flex;gap:.75rem;flex-wrap:wrap;margin-bottom:.5rem}
+input,select,.btn{font:inherit;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:.5rem .75rem}
+.top select{padding:.25rem .5rem;font-size:.9rem}
+input{flex:1 1 14rem}
+.btn{cursor:pointer;padding:.3rem .8rem;font-size:.9rem}
+.btn[aria-pressed="true"]{border-color:var(--accent);color:var(--accent);font-weight:500}
+input:focus-visible,select:focus-visible,a:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.status{color:var(--mute);font-size:.9rem;margin:.75rem 0 .25rem}
+.privacy{color:var(--mute);font-size:.85rem;margin:0 0 1.5rem}
+.item{border-left:4px solid var(--accent);padding:.25rem 0 .25rem 1.1rem;margin:0 0 2.1rem}
+.item h2{font-size:1.25rem;line-height:1.3;margin:0}
+.kind{color:var(--mute);font-size:.9rem;margin:.15rem 0 .6rem}
+.note{margin:0 0 .8rem;max-width:40rem}
+dl{display:grid;grid-template-columns:max-content 1fr;gap:.15rem 1rem;margin:0;font-size:.9rem}
+dt{color:var(--mute)}
+dd{margin:0}
+a{color:var(--accent);text-underline-offset:3px;word-break:break-all}
+.badge{display:inline-block;background:var(--warn);color:var(--warn-ink);border-radius:4px;padding:.05rem .5rem;font-size:.8rem;margin-left:.4rem;font-weight:500}
+.orig{color:var(--mute);font-size:.9rem;margin:.6rem 0 0;font-style:italic}
+.when{font-size:.9rem;margin:.6rem 0 0}
+.actions{margin-top:.7rem;display:flex;gap:.5rem;flex-wrap:wrap}
+a.btn{display:inline-block;text-decoration:none;color:var(--ink)}
+dialog{max-width:42rem;width:calc(100% - 2rem);background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:1.25rem}
+dialog::backdrop{background:rgba(0,0,0,.55)}
+dialog h2{margin:0 0 .5rem;font-size:1.25rem}
+pre{white-space:pre-wrap;word-break:break-word;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:1rem;max-height:50vh;overflow:auto;font:.9rem/1.5 ui-monospace,Consolas,monospace}
+#toast{position:fixed;left:50%;bottom:1.5rem;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:.5rem 1rem;border-radius:6px;font-size:.9rem;opacity:0;pointer-events:none}
+#toast.on{opacity:1}
+.live-h{font-size:1.15rem;margin:2.5rem 0 .25rem}
+.live-sub{color:var(--mute);font-size:.9rem;margin:0 0 1.25rem;max-width:38rem}
+.live-item{border-left:4px solid var(--line);padding:.25rem 0 .25rem 1.1rem;margin:0 0 1.5rem}
+.live-item h3{font-size:1.05rem;line-height:1.35;margin:0}
+.live-item p{margin:.2rem 0 0;font-size:.9rem}
+.check{display:flex;align-items:flex-start;gap:.5rem;font-size:.9rem;color:var(--mute);margin:.5rem 0}
+.check input{flex:none;width:auto;padding:0;margin-top:.35rem}
+.error{background:var(--warn);color:var(--warn-ink);padding:1rem;border-radius:6px}
+code{background:var(--surface);padding:.1rem .35rem;border-radius:4px}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+</style>
+</head>
+<body>
+<main>
+  <div class="top">
+    <label for="theme">Giao diện</label>
+    <select id="theme">
+      <option value="auto">Theo máy</option>
+      <option value="light">Sáng</option>
+      <option value="dark">Tối</option>
+    </select>
+  </div>
+  <h1>Skill và prompt AI, giải thích bằng tiếng Việt</h1>
+  <p class="lead">Các kho prompt, skill và tài liệu học AI từ nguồn công khai. Mỗi mục có chú thích công dụng, ngày và link gốc để bạn tự kiểm tra.</p>
+  <div class="tabs" role="group" aria-label="Danh sách">
+    <button class="tab" data-tab="all" aria-pressed="true"></button>
+    <button class="tab" data-tab="saved" aria-pressed="false"></button>
+    <button class="tab" data-tab="history" aria-pressed="false"></button>
+  </div>
+  <div class="tools">
+    <input id="q" type="search" placeholder="Tìm theo tên hoặc công dụng" aria-label="Tìm kiếm">
+    <select id="level" aria-label="Lọc theo mức độ">
+      <option value="">Mọi mức độ</option>
+      <option>Cơ bản</option>
+      <option>Nâng cao</option>
+    </select>
+    <select id="kind" aria-label="Lọc theo loại"><option value="">Mọi loại</option></select>
+    <button class="btn" id="reset" type="button" hidden>Xóa bộ lọc</button>
+  </div>
+  <label class="check"><input type="checkbox" id="livebox" checked><span>Khi tìm kiếm, tìm thêm trực tiếp trên GitHub và Hacker News. Từ khóa của bạn sẽ được gửi tới hai trang đó.</span></label>
+  <p class="status" id="status" role="status"></p>
+  <p class="privacy">Mục đã lưu và lịch sử đã xem chỉ nằm trong trình duyệt này của bạn, không gửi đi đâu. Xóa dữ liệu trình duyệt sẽ làm mất chúng.</p>
+  <div id="clear-wrap"></div>
+  <div id="list"></div>
+  <section id="live" aria-live="polite"></section>
+  <p class="privacy" id="ver">Phiên bản trang: v3 (tìm không dấu, lọc theo loại, mẫu prompt có nút sao chép).</p>
+</main>
+<dialog id="dlg" aria-labelledby="dlg-title">
+  <h2 id="dlg-title"></h2>
+  <p class="live-sub" id="dlg-note"></p>
+  <pre id="dlg-sample"></pre>
+  <div class="actions">
+    <button class="btn" id="dlg-copy" type="button">Sao chép mẫu</button>
+    <a class="btn" id="dlg-src" target="_blank" rel="noopener noreferrer">Mở nguồn gốc</a>
+    <button class="btn" id="dlg-close" type="button">Đóng</button>
+  </div>
+</dialog>
+<div id="toast" role="status"></div>
+<script>
+const store = {
+  get(k, d) { try { const v = localStorage.getItem("wsa:" + k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } },
+  set(k, v) { try { localStorage.setItem("wsa:" + k, JSON.stringify(v)); } catch (e) {} }
+};
+const el = (t, c) => { const e = document.createElement(t); if (c) e.className = c; return e; };
+const fmt = iso => iso ? new Date(iso).toLocaleDateString("vi-VN", {day:"2-digit", month:"2-digit", year:"numeric"}) : null;
+const fmtTime = iso => new Date(iso).toLocaleString("vi-VN", {day:"2-digit", month:"2-digit", year:"numeric", hour:"2-digit", minute:"2-digit"});
+const text = (s, fb) => document.createTextNode(s || fb);
+
+const PAGE = 20;
+let items = [], byId = {}, tab = "all", siteUpdated = null, limit = PAGE;
+let saved = store.get("saved", {});
+let history = store.get("history", []);
+
+/* Giao diện sáng/tối */
+const themeSel = document.getElementById("theme");
+function applyTheme(t) {
+  if (t === "light" || t === "dark") document.documentElement.dataset.theme = t;
+  else delete document.documentElement.dataset.theme;
+}
+themeSel.value = store.get("theme", "auto");
+applyTheme(themeSel.value);
+themeSel.addEventListener("change", () => { store.set("theme", themeSel.value); applyTheme(themeSel.value); });
+
+/* Lưu và lịch sử */
+function toggleSave(id) {
+  if (saved[id]) delete saved[id]; else saved[id] = new Date().toISOString();
+  store.set("saved", saved); render();
+}
+function addHistory(id) {
+  history = history.filter(h => h.id !== id);
+  history.unshift({id, at: new Date().toISOString()});
+  history = history.slice(0, 50);
+  store.set("history", history); updateTabs();
+}
+function clearHistory() {
+  if (!confirm("Xóa toàn bộ lịch sử đã xem?")) return;
+  history = []; store.set("history", history); render();
+}
+
+function updateTabs() {
+  const counts = {
+    all: items.length,
+    saved: Object.keys(saved).filter(id => byId[id]).length,
+    history: history.filter(h => byId[h.id]).length
+  };
+  const names = {all: "Tất cả", saved: "Đã lưu", history: "Đã xem"};
+  document.querySelectorAll(".tab").forEach(b => {
+    const k = b.dataset.tab;
+    b.textContent = names[k] + " (" + counts[k] + ")";
+    b.setAttribute("aria-pressed", String(k === tab));
+  });
+}
+
+function rows() {
+  if (tab === "saved") return Object.entries(saved).sort((a, b) => b[1].localeCompare(a[1]))
+    .map(([id, at]) => ({it: byId[id], at, label: "Đã lưu lúc "}));
+  if (tab === "history") return history.map(h => ({it: byId[h.id], at: h.at, label: "Xem lần cuối lúc "}));
+  return items.map(it => ({it}));
+}
+
+function card(x) {
+  const i = x.it, docs = i.source_type === "docs";
+  const box = el("article", "item");
+  const h = el("h2"); h.textContent = i.name;
+  if (!i.reviewed) { const b = el("span", "badge"); b.textContent = "chú thích nháp"; h.append(b); }
+  const kind = el("p", "kind");
+  kind.textContent = i.type + (i.publisher ? ", " + i.publisher : "") + ", mức " + i.level.toLowerCase();
+  const note = el("p", "note"); note.textContent = i.note_vi;
+  const dl = el("dl");
+  const none = docs ? "trang không công bố, xem tại link gốc" : "chưa có, chạy update_dates.py";
+  const row = (label, node) => { const dt = el("dt"); dt.textContent = label; const dd = el("dd"); dd.append(node); dl.append(dt, dd); };
+  row(docs ? "Ngày đăng" : "Ngày tạo kho", text(fmt(i.released_at), none));
+  row("Cập nhật gần nhất", text(fmt(i.updated_at), none));
+  row("Giấy phép", text(i.license, docs
+    ? "Nội dung của " + (i.publisher || "nhà phát hành") + ", chỉ dẫn link, không sao chép"
+    : "kho chưa ghi giấy phép, đọc tại link gốc trước khi dùng lại nội dung"));
+  const a = el("a");
+  a.href = /^https:\/\//.test(i.url) ? i.url : "#"; a.target = "_blank"; a.rel = "noopener"; a.textContent = i.url;
+  a.addEventListener("click", () => addHistory(i.id));
+  a.addEventListener("auxclick", () => addHistory(i.id));
+  row("Link gốc", a);
+  box.append(h, kind, note, dl);
+  if (i.description_en) { const o = el("p", "orig"); o.textContent = "Mô tả gốc: " + i.description_en; box.append(o); }
+  const when = x.at ? x.label + fmtTime(x.at) : (saved[i.id] ? "Đã lưu lúc " + fmtTime(saved[i.id]) : "");
+  if (when) { const w = el("p", "when"); w.textContent = when; box.append(w); }
+  const act = el("div", "actions");
+  const sb = el("button", "btn"); const on = !!saved[i.id];
+  sb.textContent = on ? "Bỏ lưu" : "Lưu"; sb.setAttribute("aria-pressed", String(on));
+  sb.addEventListener("click", () => toggleSave(i.id));
+  if (i.sample) {
+    const pb = el("button", "btn"); pb.textContent = "Xem mẫu và sao chép";
+    pb.addEventListener("click", () => openSample(i)); act.append(pb);
+  }
+  act.append(sb); box.append(act);
+  return box;
+}
+
+/* Tìm không dấu: "viet email" khớp "viết email" */
+const norm = s => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/đ/g, "d").replace(/Đ/g, "D").toLowerCase();
+
+let toastTimer = null;
+function toast(msg) {
+  const t = document.getElementById("toast"); t.textContent = msg; t.classList.add("on");
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove("on"), 2200);
+}
+
+const dlg = document.getElementById("dlg");
+let dlgText = "";
+function openSample(i) {
+  addHistory(i.id);
+  dlgText = i.sample;
+  document.getElementById("dlg-title").textContent = i.name;
+  document.getElementById("dlg-note").textContent = "Mẫu do chúng tôi soạn để minh họa kỹ thuật trong tài liệu này, không phải nội dung của nguồn gốc. Hãy sửa cho hợp việc của bạn.";
+  document.getElementById("dlg-sample").textContent = i.sample;
+  document.getElementById("dlg-src").href = /^https:\/\//.test(i.url) ? i.url : "#";
+  dlg.showModal();
+}
+document.getElementById("dlg-close").addEventListener("click", () => dlg.close());
+document.getElementById("dlg-copy").addEventListener("click", async () => {
+  try { await navigator.clipboard.writeText(dlgText); toast("Đã sao chép mẫu."); }
+  catch (e) { toast("Không sao chép tự động được, hãy bôi đen và nhấn Ctrl + C."); }
+});
+
+function exportSaved() {
+  const out = Object.entries(saved).filter(([id]) => byId[id])
+    .map(([id, at]) => ({saved_at: at, name: byId[id].name, url: byId[id].url, note_vi: byId[id].note_vi}));
+  const url = URL.createObjectURL(new Blob([JSON.stringify(out, null, 2)], {type: "application/json"}));
+  const a = document.createElement("a"); a.href = url; a.download = "muc-da-luu.json"; a.click();
+  URL.revokeObjectURL(url); toast("Đã tải danh sách mục đã lưu.");
+}
+
+const EMPTY = {
+  all: "Không có mục nào khớp. Thử xóa bộ lọc hoặc đổi từ khóa.",
+  saved: "Chưa có mục nào được lưu. Bấm Lưu ở một mục để thêm vào đây.",
+  history: "Chưa có lịch sử. Mục bạn mở link gốc sẽ hiện ở đây."
+};
+
+function render() {
+  const q = document.getElementById("q").value.trim().toLowerCase();
+  const level = document.getElementById("level").value;
+  const list = document.getElementById("list"); list.replaceChildren();
+  const kind = document.getElementById("kind").value;
+  const nq = norm(q);
+  const shown = rows().filter(x => x.it && (!level || x.it.level === level) && (!kind || x.it.type === kind) &&
+    (!nq || norm(x.it.name + " " + x.it.note_vi + " " + x.it.type + " " + (x.it.publisher || "")).includes(nq)));
+  document.getElementById("reset").hidden = !(q || level || kind);
+  shown.slice(0, limit).forEach(x => list.append(card(x)));
+  if (shown.length > limit) {
+    const m = el("button", "btn"); m.textContent = "Xem thêm (" + (shown.length - limit) + ")";
+    m.addEventListener("click", () => { limit += PAGE; render(); }); list.append(m);
+  }
+  if (!shown.length) { const p = el("p"); p.textContent = EMPTY[tab]; list.append(p); }
+  const cw = document.getElementById("clear-wrap"); cw.replaceChildren();
+  if (tab === "history" && history.length) {
+    const b = el("button", "btn"); b.textContent = "Xóa lịch sử đã xem"; b.style.marginBottom = "1.5rem";
+    b.addEventListener("click", clearHistory); cw.append(b);
+  }
+  if (tab === "saved" && Object.keys(saved).some(id => byId[id])) {
+    const b = el("button", "btn"); b.textContent = "Xuất mục đã lưu (.json)"; b.style.marginBottom = "1.5rem";
+    b.addEventListener("click", exportSaved); cw.append(b);
+  }
+  document.getElementById("status").textContent = (shown.length > limit ? limit + " trên " + shown.length : shown.length) + " mục" + (siteUpdated ? ". Dữ liệu kiểm tra lần cuối: " + siteUpdated : "");
+  updateTabs();
+  scheduleLive(q);
+}
+
+/* Tìm trực tiếp: nguồn bên ngoài, chưa kiểm duyệt, luôn hiển thị bằng textContent */
+let liveTimer = null, liveShownQ = null;
+const liveBox = document.getElementById("livebox");
+const liveEl = document.getElementById("live");
+liveBox.addEventListener("change", () => { liveShownQ = null; render(); });
+
+function scheduleLive(q) {
+  clearTimeout(liveTimer);
+  if (tab !== "all" || !liveBox.checked || q.length < 3) { liveShownQ = null; liveEl.replaceChildren(); return; }
+  if (q === liveShownQ) return;
+  liveTimer = setTimeout(() => runLive(q), 700);
+}
+
+async function ghSearch(q) {
+  const url = "https://api.github.com/search/repositories?per_page=8&sort=stars&q=" +
+    encodeURIComponent(q + " (prompt OR prompts OR skill OR skills) in:name,description stars:>50");
+  const r = await fetch(url, {headers: {Accept: "application/vnd.github+json"}});
+  if (r.status === 403 || r.status === 429) throw new Error("GitHub tạm giới hạn số lần tìm, thử lại sau khoảng 1 phút.");
+  if (!r.ok) throw new Error("GitHub trả về lỗi " + r.status + ".");
+  const d = await r.json();
+  return (d.items || []).map(x => ({
+    title: x.full_name, url: x.html_url, desc: x.description,
+    meta: "GitHub, " + x.stargazers_count + " sao, cập nhật " + (fmt(x.pushed_at) || "?") + ", " +
+      ((x.license && x.license.spdx_id && x.license.spdx_id !== "NOASSERTION") ? "giấy phép " + x.license.spdx_id : "chưa ghi giấy phép")
+  }));
+}
+
+async function hnSearch(q) {
+  const r = await fetch("https://hn.algolia.com/api/v1/search?tags=story&hitsPerPage=8&query=" + encodeURIComponent(q + " prompt"));
+  if (!r.ok) throw new Error("Hacker News trả về lỗi " + r.status + ".");
+  const d = await r.json();
+  return (d.hits || []).filter(h => h.title).map(h => ({
+    title: h.title, url: h.url || ("https://news.ycombinator.com/item?id=" + h.objectID), desc: null,
+    meta: "Hacker News, " + (h.points || 0) + " điểm, đăng " + (fmt(h.created_at) || "?")
+  }));
+}
+
+async function runLive(q) {
+  liveEl.replaceChildren();
+  const wait = el("p", "live-sub"); wait.textContent = "Đang tìm trên GitHub và Hacker News..."; liveEl.append(wait);
+  const [gh, hn] = await Promise.allSettled([ghSearch(q), hnSearch(q)]);
+  if (document.getElementById("q").value.trim().toLowerCase() !== q) return; // người dùng đã gõ từ khóa khác
+  liveShownQ = q; liveEl.replaceChildren();
+  const h = el("h2", "live-h"); h.textContent = "Kết quả trực tiếp cho \u201C" + q + "\u201D"; liveEl.append(h);
+  const sub = el("p", "live-sub");
+  sub.textContent = "Lấy từ nguồn bên ngoài, chưa kiểm duyệt và chưa có chú thích tiếng Việt. Hãy tự kiểm tra link và giấy phép trước khi dùng. Từ khóa tiếng Anh cho kết quả tốt hơn.";
+  liveEl.append(sub);
+  let total = 0;
+  [gh, hn].forEach(res => {
+    if (res.status === "rejected") { const e = el("p", "live-sub"); e.textContent = res.reason.message || "Không tìm được."; liveEl.append(e); return; }
+    res.value.forEach(x => {
+      total++;
+      const box = el("article", "live-item");
+      const t = el("h3"); const a = el("a");
+      a.href = /^https:\/\//.test(x.url) ? x.url : "#"; a.target = "_blank"; a.rel = "noopener noreferrer"; a.textContent = x.title;
+      t.append(a); box.append(t);
+      const m = el("p"); m.textContent = x.meta; box.append(m);
+      if (x.desc) { const d = el("p"); d.textContent = "Mô tả gốc: " + x.desc; box.append(d); }
+      liveEl.append(box);
+    });
+  });
+  if (!total && gh.status === "fulfilled" && hn.status === "fulfilled") { const n = el("p", "live-sub"); n.textContent = "Không có kết quả trực tiếp. Thử từ khóa tiếng Anh."; liveEl.append(n); }
+}
+
+document.querySelectorAll(".tab").forEach(b => b.addEventListener("click", () => { tab = b.dataset.tab; limit = PAGE; render(); }));
+document.getElementById("q").addEventListener("input", () => { limit = PAGE; render(); });
+document.getElementById("level").addEventListener("change", () => { limit = PAGE; render(); });
+document.getElementById("kind").addEventListener("change", () => { limit = PAGE; render(); });
+document.getElementById("reset").addEventListener("click", () => {
+  document.getElementById("q").value = ""; document.getElementById("level").value = ""; document.getElementById("kind").value = "";
+  limit = PAGE; render();
+});
+
+fetch("data.json").then(r => r.json()).then(d => {
+  items = d.items; items.forEach(i => byId[i.id] = i);
+  [...new Set(items.map(i => i.type))].forEach(t => { const o = document.createElement("option"); o.value = t; o.textContent = t; document.getElementById("kind").append(o); });
+  siteUpdated = fmt(d.site_updated_at); render();
+}).catch(() => {
+  const e = el("div", "error");
+  e.append("Không đọc được data.json. Hãy mở trang qua máy chủ nhỏ: gõ ");
+  const c = el("code"); c.textContent = "python -m http.server 8000 --bind 127.0.0.1";
+  e.append(c, " trong thư mục này rồi mở http://localhost:8000");
+  document.getElementById("list").append(e);
+});
+</script>
+</body>
+</html>
